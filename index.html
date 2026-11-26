@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turnero | Gestión de turnos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="marca"><span class="marca-icono">T</span><div><strong>Turnero</strong><small>Organizá tus horarios</small></div></div>
+    <span class="estado"><i></i> Sistema activo</span>
+  </header>
+
+  <main class="contenedor">
+    <section class="bienvenida">
+      <div>
+        <p class="sobre-titulo">PANEL DE TURNOS</p>
+        <h1>Todo organizado,<br><em>en un solo lugar.</em></h1>
+        <p class="intro">Cargá, consultá y administrá tus turnos de manera simple.</p>
+      </div>
+      <div class="fecha-hoy"><span>HOY</span><strong id="fechaHoy">--</strong><small id="diaHoy">--</small></div>
+    </section>
+
+    <section class="estadisticas">
+      <article class="stat"><span class="stat-icon violeta">▦</span><div><small>Turnos totales</small><strong id="totalTurnos">0</strong></div></article>
+      <article class="stat"><span class="stat-icon verde">✓</span><div><small>Confirmados</small><strong id="confirmados">0</strong></div></article>
+      <article class="stat"><span class="stat-icon naranja">◷</span><div><small>Pendientes</small><strong id="pendientes">0</strong></div></article>
+    </section>
+
+    <div class="columnas">
+      <section class="panel formulario-panel">
+        <div class="panel-titulo"><div><p class="sobre-titulo">NUEVA RESERVA</p><h2 id="tituloFormulario">Agendar un turno</h2></div><span class="circulo">＋</span></div>
+        <form id="formTurno">
+          <input type="hidden" id="turnoId">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" type="text" placeholder="Ej: Martina López" maxlength="55" required>
+          <label for="servicio">Servicio</label>
+          <select id="servicio" required>
+            <option value="">Elegí un servicio</option>
+            <option>Consulta general</option><option>Control</option><option>Primera consulta</option><option>Otro</option>
+          </select>
+          <div class="fila">
+            <div><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+            <div><label for="hora">Horario</label><select id="hora" required><option value="">Elegir</option></select></div>
+          </div>
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" type="tel" placeholder="Ej: 3564 123456" maxlength="25">
+          <label for="notas">Observaciones <span class="opcional">(opcional)</span></label>
+          <textarea id="notas" rows="3" placeholder="Algún dato extra..."></textarea>
+          <p id="mensaje" class="mensaje" aria-live="polite"></p>
+          <div class="acciones-form">
+            <button class="btn-principal" type="submit" id="btnGuardar">Guardar turno <span>→</span></button>
+            <button class="btn-texto oculto" type="button" id="btnCancelarEdicion">Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel listado-panel">
+        <div class="panel-titulo listado-cabecera"><div><p class="sobre-titulo">AGENDA</p><h2>Turnos reservados</h2></div><span class="contador" id="contadorLista">0 turnos</span></div>
+        <div class="herramientas">
+          <input id="busqueda" type="search" placeholder="⌕  Buscar por nombre...">
+          <select id="filtroEstado" aria-label="Filtrar por estado"><option value="todos">Todos</option><option value="Confirmado">Confirmados</option><option value="Pendiente">Pendientes</option></select>
+        </div>
+        <div id="listaTurnos" class="lista-turnos"></div>
+        <div id="vacio" class="vacio"><span>▤</span><strong>Todavía no hay turnos</strong><p>Cuando agregues una reserva, va a aparecer acá.</p></div>
+      </section>
+    </div>
+    <footer>Turnero · Proyecto integrador de Programación IV</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
